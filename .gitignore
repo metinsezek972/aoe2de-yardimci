@@ -14,3 +14,13 @@ data/calib/
 
 # Maç kayıtları
 *.aoe2record
+
+# İstemci: API anahtarı (veri/ayarlar.json), maç analizleri ve yapay zekâ yorumları.
+# Bunlar kişisel; maç analizlerinde diğer oyuncuların isimleri de geçer.
+istemci/veri/
+# Oyunun ırk kalkanları; her kullanıcının kendi oyun kurulumundan kopyalanır
+istemci/web/amblem/
+# Her ihtimale karşı: hiçbir ayar/anahtar dosyası
+**/ayarlar.json
+*.key
+.env

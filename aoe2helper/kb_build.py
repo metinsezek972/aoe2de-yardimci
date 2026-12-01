@@ -163,6 +163,11 @@ def build(lang="tr"):
             "land": m.get("land"), "style": m.get("style"),
         }
 
+    # Türkçe oyunda Wheelbarrow ve Hand Cart'ın ikisi de "El Arabası"; ikincisini ayırt et
+    t1, t2 = kb["techs"].get("213"), kb["techs"].get("249")
+    if t1 and t2 and t1["name"] == t2["name"]:
+        t2["name"] += " II"
+
     os.makedirs(DATA_DIR, exist_ok=True)
     with open(KB_FILE, "w", encoding="utf-8") as f:
         json.dump(kb, f, ensure_ascii=False, indent=1)

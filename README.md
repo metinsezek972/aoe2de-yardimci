@@ -1,10 +1,13 @@
 # AoE2 DE Yardımcı
 
-**Age of Empires II: Definitive Edition** için oyun içi Türkçe yardımcı. Oyunu oynarken ekranın köşesinde küçük bir panel açar; ekonomin, çağ atlaman ve rakibine karşı ne üretmen gerektiği hakkında canlı öneriler verir.
+**Age of Empires II: Definitive Edition** için Türkçe yardımcı. İki parçası var:
+
+- **Oyun içi panel** (`run.bat`): oyunu oynarken ekranın köşesinde ekonomin, çağ atlaman ve rakibine karşı ne üretmen gerektiği hakkında canlı öneriler verir.
+- **Yardımcı ekranı** (`istemci.bat`): kayıtlı maçlarının geçmişi, oyuncu oyuncu analizler ve yapay zekâ koçu. Oyun içi paneli de buradan başlatabilirsin.
 
 ![Panel](docs/panel.png)
 
-## Neler yapıyor?
+## Oyun içi panel
 
 Panelde üç sekme var:
 
@@ -27,6 +30,29 @@ Panelde üç sekme var:
 
 Bütün isimler ve açıklamalar oyunun kendi Türkçe metinlerinden alınır.
 
+## Yardımcı ekranı
+
+![Yardımcı ekranı](docs/istemci.png)
+
+- **Maçlarım:** bütün kayıtlı maçların; sonuç, ırklar, harita, süre, mod, dereceli etiketi. Galibiyet oranın, filtreler ve arama.
+- **Maç sayfası:**
+  - **Genel Bakış:** her oyuncunun çağ geçiş zamanları, 10/20/30. dakikadaki köylü sayısı, Şehir Merkezi'nin boş kaldığı süre, dakika başına komut, üretilen ordu; köylü grafiği, çağ zaman çizelgesi, takım oyunlarında üslere gelen baskının ısı haritası.
+  - **Oyuncular:** ordu, binalar, ekonomi ve demirci geliştirmeleri, takım oyunlarında arkadaşına destek verip vermediği.
+  - **Yapay Zekâ Koçu:** her oyuncu için güçlü yanlar, eksikler, geliştirmesi gerekenler, takım oyunu yorumu ve puanlar.
+  - **Soru Sor:** maç hakkında serbest soru ("Arkadaşıma ne zaman destek vermeliydim?").
+- **Yardımcıyı Başlat:** oyun içi paneli açar ya da kapatır.
+
+### Yapay zekâ koçu ve API anahtarı
+
+Koç, **Claude Haiku 5.5** modelini kullanır. Bunun için kendi **Anthropic API anahtarın** gerekir:
+
+1. [console.anthropic.com](https://console.anthropic.com) adresinde hesap aç, **API Keys** bölümünden anahtar oluştur ve birkaç dolar kredi yükle.
+2. Yardımcı ekranında **Ayarlar** sayfasına anahtarı yapıştır.
+
+Maliyet çok düşüktür: 8 oyunculu bir maçın analizi yaklaşık **$0,005**, bir soru yaklaşık **$0,002**. Her maç bir kez analiz edilir ve kaydedilir; tekrar açınca ücret yoktur. Ekranın sol altında toplam harcaman görünür.
+
+Anahtarın ve analizlerin **sadece kendi bilgisayarında** (`istemci/veri/`) saklanır; bu klasör depoya hiçbir zaman eklenmez. Yapay zekâ koçu kullanılmazsa ekranın geri kalanı anahtarsız da çalışır.
+
 ## Gereksinimler
 
 - Windows 10 (2004 ve sonrası) ya da Windows 11
@@ -36,7 +62,7 @@ Bütün isimler ve açıklamalar oyunun kendi Türkçe metinlerinden alınır.
 ## Kurulum
 
 1. Bu sayfada **Code → Download ZIP** ile indirip bir klasöre çıkar (ya da `git clone`).
-2. Klasördeki **`run.bat`** dosyasına çift tıkla.
+2. Klasördeki **`istemci.bat`** (yardımcı ekranı) ya da **`run.bat`** (sadece oyun içi panel) dosyasına çift tıkla.
    - İlk çalıştırmada gerekli paketleri kurar ve oyunun dosyalarından bilgi tabanını hazırlar (birkaç dakika sürebilir).
    - Sonraki açılışlar birkaç saniye sürer.
 
@@ -91,6 +117,9 @@ Strateji bilgisi (counter tablosu, harita ipuçları, açılış planları) `dat
 | `aoe2helper/screen.py`, `digits.py` | Ekrandaki kaynak çubuğunu okur |
 | `aoe2helper/overlay.py` | Panel |
 | `aoe2helper/session.py` | Maç takibi, ayarlar, rakip okuma kilidi |
+| `istemci/analiz.py` | Bitmiş maçın oyuncu bazında analizi (çağlar, köylü, ordu, takım içi destek ve baskı) |
+| `istemci/yorum.py` | Yapay zekâ koçu ve soru-cevap (Claude Haiku 5.5) |
+| `istemci/uygulama.py`, `istemci/web/` | Yardımcı ekranı penceresi ve arayüzü |
 
 ## Lisans
 
