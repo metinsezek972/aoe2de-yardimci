@@ -1,0 +1,6 @@
+# Kayıt dosyası okuma
+mgz==1.8.51
+# Ekran yakalama ve görüntü işleme
+mss==10.2.0
+numpy==2.5.5
+pillow==13.0.0

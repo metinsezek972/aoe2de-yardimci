@@ -1,0 +1,525 @@
+{
+  "_info": "Elle yazılan strateji bilgisi. Anahtarlar (sol taraf) program içindir, değiştirme; metinleri (sağ taraf) istediğin gibi düzenleyebilirsin. Birim/bina/teknoloji isimleri oyunun Türkçe metinleriyle aynıdır.",
+  "category_units": {
+    "_info": "Oyunun 'şuna karşı zayıf' kategorileri -> o kategorideki birim kimlikleri (zayıftan güçlüye).",
+    "Spearman-line": [
+      93,
+      358,
+      359
+    ],
+    "Camel Riders": [
+      329,
+      330,
+      207
+    ],
+    "Skirmishers": [
+      7,
+      6
+    ],
+    "Monks": [
+      125
+    ],
+    "Mangonel-line": [
+      280,
+      550,
+      588
+    ],
+    "Militia-line": [
+      74,
+      75,
+      77,
+      473,
+      567
+    ],
+    "Cavalry": [
+      448,
+      546,
+      441,
+      38,
+      283,
+      569
+    ],
+    "Mounted Units": [
+      448,
+      546,
+      441,
+      38,
+      283,
+      569
+    ],
+    "Scout Cavalry-line": [
+      448,
+      546,
+      441
+    ],
+    "Archery Units": [
+      4,
+      24,
+      492
+    ],
+    "Foot Archers": [
+      4,
+      24,
+      492
+    ],
+    "Ranged Soldiers": [
+      4,
+      24,
+      492,
+      5
+    ],
+    "Infantry": [
+      74,
+      75,
+      77,
+      473,
+      567,
+      93,
+      358,
+      359
+    ],
+    "Eagle Warriors": [
+      751,
+      753,
+      752
+    ],
+    "Siege Weapons": [
+      1258,
+      422,
+      548,
+      280,
+      550
+    ],
+    "Gunners": [
+      5
+    ],
+    "Scorpions": [
+      279,
+      542
+    ],
+    "Fire Ships": [
+      1103,
+      529,
+      532
+    ],
+    "Galleys": [
+      539,
+      21,
+      442
+    ],
+    "Galley-line": [
+      539,
+      21,
+      442
+    ],
+    "Demolition Ships": [
+      1104,
+      527
+    ]
+  },
+  "category_tr": {
+    "_info": "Birim listesine çevrilemeyen kategorilerin Türkçe karşılığı.",
+    "units at close range": "yakın dövüş birimleri",
+    "units at long range": "uzak menzilli birimler",
+    "Ranged Soldiers at long range": "uzak menzilli askerler",
+    "Foot Archers at long range": "uzak menzilli yaya okçular",
+    "melee units": "yakın dövüş birimleri",
+    "buildings": "binalar",
+    "tight groups of units": "toplu birlikler",
+    "other units": "diğer birimler",
+    "Mounted Archers": "okçu süvariler",
+    "especially elephants": "özellikle filler",
+    "Hulk-line": "ağır savaş gemileri"
+  },
+  "unit_categories": {
+    "_info": "Rakibin ürettiği birimi bir gruba bağlar (karşılık önerisi için). Listede olmayan birimler için oyunun kendi 'zayıf olduğu' bilgisi kullanılır.",
+    "38": "Knight",
+    "283": "Knight",
+    "569": "Knight",
+    "448": "Scout",
+    "546": "Scout",
+    "441": "Scout",
+    "4": "Archer",
+    "24": "Archer",
+    "492": "Archer",
+    "39": "Cavalry Archer",
+    "474": "Cavalry Archer",
+    "74": "Infantry",
+    "75": "Infantry",
+    "77": "Infantry",
+    "473": "Infantry",
+    "567": "Infantry",
+    "93": "Spear",
+    "358": "Spear",
+    "359": "Spear",
+    "7": "Skirmisher",
+    "6": "Skirmisher",
+    "751": "Eagle",
+    "753": "Eagle",
+    "752": "Eagle",
+    "329": "Camel",
+    "330": "Camel",
+    "207": "Camel",
+    "125": "Monk",
+    "5": "Gunpowder",
+    "280": "Mangonel",
+    "550": "Mangonel",
+    "588": "Mangonel",
+    "1258": "Ram",
+    "422": "Ram",
+    "548": "Ram",
+    "279": "Scorpion",
+    "542": "Scorpion",
+    "539": "Galley",
+    "21": "Galley",
+    "442": "Galley",
+    "1103": "Fire",
+    "529": "Fire",
+    "532": "Fire",
+    "1104": "Demo",
+    "527": "Demo",
+    "528": "Demo",
+    "250": "Galley",
+    "533": "Galley"
+  },
+  "category_labels": {
+    "Knight": "Şövalye",
+    "Scout": "Hafif süvari",
+    "Archer": "Okçu",
+    "Cavalry Archer": "Okçu Süvari",
+    "Infantry": "Kılıçlı piyade",
+    "Spear": "Mızraklı",
+    "Skirmisher": "Akıncı",
+    "Eagle": "Kartal",
+    "Camel": "Deve",
+    "Monk": "Keşiş",
+    "Gunpowder": "Barutlu birim",
+    "Mangonel": "Mancınık",
+    "Ram": "Koçbaşı",
+    "Scorpion": "Akrep",
+    "Galley": "Kadırga",
+    "Fire": "Alev gemisi",
+    "Demo": "İmha gemisi"
+  },
+  "category_counters": {
+    "Knight": {
+      "build": [
+        "Spearman-line",
+        "Camel Riders",
+        "Monks"
+      ],
+      "tip": "Mızraklı Asker ve Keşiş ya da Deve Binicisi. Surla yavaşlat, kalelerinin yanında savaş."
+    },
+    "Scout": {
+      "build": [
+        "Spearman-line",
+        "Camel Riders"
+      ],
+      "tip": "Feodal Çağ'da 2-3 Mızraklı Adam yeter; köylülerini Şehir Merkezine sokmak için alarm çanını kullan."
+    },
+    "Archer": {
+      "build": [
+        "Skirmishers",
+        "Mangonel-line",
+        "Cavalry"
+      ],
+      "tip": "Okçuya karşı Akıncı; Kale Çağı'nda Mancınık ya da Şövalye ile üstüne git."
+    },
+    "Cavalry Archer": {
+      "build": [
+        "Skirmishers",
+        "Camel Riders",
+        "Cavalry"
+      ],
+      "tip": "Elit Akıncı ve hızlı süvari. Açık alanda kovalama, köşeye sıkıştır."
+    },
+    "Infantry": {
+      "build": [
+        "Archery Units",
+        "Cavalry"
+      ],
+      "tip": "Okçu ve süvariyle mesafeni koru; piyade yavaştır. Tüfekçi de çok etkilidir."
+    },
+    "Spear": {
+      "build": [
+        "Archery Units",
+        "Militia-line",
+        "Skirmishers"
+      ],
+      "tip": "Mızraklılara karşı okçu ya da kılıçlı; süvarini geri çek."
+    },
+    "Skirmisher": {
+      "build": [
+        "Militia-line",
+        "Cavalry",
+        "Siege Weapons"
+      ],
+      "tip": "Akıncıları süvari ya da kılıçlıyla temizle; okçuyla üstüne gitme."
+    },
+    "Eagle": {
+      "build": [
+        "Militia-line",
+        "Cavalry"
+      ],
+      "tip": "Kartallara karşı Silahşor/Uzun Kılıçlı ya da Şövalye. Okçu işe yaramaz."
+    },
+    "Camel": {
+      "build": [
+        "Militia-line",
+        "Spearman-line",
+        "Archery Units"
+      ],
+      "tip": "Deveye karşı piyade ve okçu."
+    },
+    "Monk": {
+      "build": [
+        "Scout Cavalry-line",
+        "Eagle Warriors"
+      ],
+      "tip": "Hafif Süvari ile keşişleri avla; Manastırda İnanç araştır."
+    },
+    "Gunpowder": {
+      "build": [
+        "Skirmishers",
+        "Cavalry",
+        "Mangonel-line"
+      ],
+      "tip": "Tüfekçiye süvariyle yakından dal ya da Akıncı kullan."
+    },
+    "Mangonel": {
+      "build": [
+        "Cavalry",
+        "Siege Weapons"
+      ],
+      "tip": "Mancınığı süvariyle vur; birliklerini dağınık tut."
+    },
+    "Ram": {
+      "build": [
+        "Militia-line",
+        "Cavalry"
+      ],
+      "tip": "Koçbaşına karşı yakın dövüş birimi (kılıçlı, süvari). Okçu işe yaramaz."
+    },
+    "Scorpion": {
+      "build": [
+        "Cavalry",
+        "Mangonel-line"
+      ],
+      "tip": "Akrebe süvariyle dal."
+    },
+    "Galley": {
+      "build": [
+        "Fire Ships",
+        "Galleys"
+      ],
+      "tip": "Kadırgaya karşı alev gemisi; denizi kaybetme."
+    },
+    "Fire": {
+      "build": [
+        "Galleys",
+        "Demolition Ships"
+      ],
+      "tip": "Alev gemisine karşı kadırganın menzilini kullan."
+    },
+    "Demo": {
+      "build": [
+        "Galleys"
+      ],
+      "tip": "İmha gemilerini menzilli kadırgalarla uzaktan vur; gemilerini toplu tutma."
+    }
+  },
+  "archetype_counters": {
+    "_info": "Anahtar: ırkın İngilizce tipi (oyunun 'X civilization' satırından). Değer: rakip bu tipse sana tavsiye.",
+    "Cavalry Archer": "Okçu süvari bekle: Elit Akıncı, Deve Binicisi ve hızlı süvari hazırla. Açık haritada dikkatli ol.",
+    "Cavalry": "Süvari bekle (Gözcü Süvari, Şövalye): Mızraklı Adam ve Mızraklı Asker hazır tut, Deve ya da Keşiş ekle.",
+    "Foot Archer": "Okçu bekle: Akıncı üret, Kale Çağı'nda Mancınık ya da Şövalye ile karşılık ver.",
+    "Archer": "Okçu bekle: Akıncı ve Mancınık; Şövalye ile okçuları kovala.",
+    "Infantry": "Piyade bekle (Silahşor, Uzun Kılıçlı, özgün piyade): okçu ve süvariyle mesafeni koru.",
+    "Siege": "Kuşatma silahı bekle: süvariyle Mancınık ve Koçbaşlarını vur.",
+    "Elephant": "Fil bekle: Teberli Piyade ve Keşiş; filler yavaştır, mesafeli savaş.",
+    "Monk": "Keşiş bekle: Hafif Süvari ile avla, İnanç araştır.",
+    "Gunpowder": "Barutlu birim bekle: süvari ve Akıncı; Kale Çağı'nda baskı kur.",
+    "Camel": "Deve bekle: piyade ve okçu daha avantajlı.",
+    "Naval": "Deniz baskısı bekle: su haritasında erken Rıhtım kur.",
+    "Defensive": "Savunma ırkı: ekonomini büyüt, erken saldırı yerine kuşatmayla yüklen.",
+    "Tower": "Kule baskısı olabilir: sur ve kuşatma hazırla."
+  },
+  "maps": {
+    "_info": "Anahtar: haritanın iç adı. Görünen harita adı oyunun Türkçe metninden gelir.",
+    "arabia": {
+      "tip": "Açık kara haritası. Erken baskı (Gözcü Süvari, Silahşor) beklenir. Kereste ve maden kampını surla, Gözcü Süvari ile koyunları topla.",
+      "build": "scouts"
+    },
+    "arena": {
+      "tip": "Surlu başlangıç. Saldırı az olur; Hızlı Kale Çağı ve ekonomi büyütme oynanır. Keşiş ve kuşatma güçlüdür.",
+      "build": "fast_castle"
+    },
+    "hideout": {
+      "tip": "Ormanla çevrili, geçitler dar. Hızlı Kale Çağı ve ekonomi büyütme iyi çalışır.",
+      "build": "fast_castle"
+    },
+    "black_forest": {
+      "tip": "Kapalı orman haritası. Ekonomi büyüt ve kuşatmaya geç; geç oyunda Katapult önemli.",
+      "build": "fast_castle"
+    },
+    "islands": {
+      "tip": "Tamamen su haritası. Erken Rıhtım ve Balıkçı Gemisi; donanma her şeydir.",
+      "build": "water"
+    },
+    "team_islands": {
+      "tip": "Su haritası. Rıhtım ve balık ekonomisi önemli.",
+      "build": "water"
+    },
+    "megarandom": {
+      "tip": "Harita her seferinde farklı. İlk 2 dakikada iyi keşfet: su var mı, açık mı, kapalı mı?",
+      "build": "scouts"
+    },
+    "nomad": {
+      "tip": "Şehir Merkezi yok, yerini sen seçersin. Avantajlı bir yere hızla kur.",
+      "build": "scouts"
+    },
+    "four_lakes": {
+      "tip": "Hem su hem kara. Balık ekonomisi ve Rıhtım kontrolü önemli.",
+      "build": "water"
+    },
+    "migration": {
+      "tip": "Balık ve deniz haritası; nakliye gemisiyle göç gerekir.",
+      "build": "water"
+    },
+    "socotra": {
+      "tip": "Kuşatılmış adalar. Balık önemli, erken Rıhtım.",
+      "build": "water"
+    },
+    "gold_rush": {
+      "tip": "Ortada büyük altın. Erken baskı ve merkez kontrolü.",
+      "build": "scouts"
+    },
+    "steppe": {
+      "tip": "Açık, çok av hayvanı. Süvari ırkları güçlüdür.",
+      "build": "scouts"
+    },
+    "mongolia": {
+      "tip": "Açık harita, av bol. Süvari baskısı beklenir.",
+      "build": "scouts"
+    },
+    "fortress": {
+      "tip": "Surlu başlangıç ve taş. Hızlı Kale Çağı ve kale oyunu.",
+      "build": "fast_castle"
+    },
+    "acropolis": {
+      "tip": "Tepe ortada, rakip yakın. Erken savunma ve Feodal Çağ baskısı.",
+      "build": "scouts"
+    },
+    "_default": {
+      "tip": "Harita tipine dikkat: açık haritada savunma, kapalıda ekonomi önce.",
+      "build": "scouts"
+    }
+  },
+  "build_orders": {
+    "scouts": {
+      "name": "Gözcü Süvari açılışı (22 nüfus)",
+      "target_feudal_vils": 22,
+      "steps": [
+        "6 köylü koyuna",
+        "4 köylü oduna",
+        "1 köylü ev, sonra yaban domuzunu çek",
+        "2 köylü daha yiyeceğe",
+        "Değirmen kur, 3-4 köylü böğürtlene",
+        "2-3 köylü yaban domuzuna",
+        "4 köylü daha oduna",
+        "Dokuma Tezgahı, sonra Feodal Çağ'a geç (22 nüfus)",
+        "Feodal Çağ'da Ahır, 3-4 Gözcü Süvari",
+        "İki Uçlu Balta ve Hamut araştır"
+      ]
+    },
+    "archers": {
+      "name": "Okçu açılışı (23 nüfus)",
+      "target_feudal_vils": 23,
+      "steps": [
+        "6 koyuna, 4 oduna, 1 ev, yaban domuzunu çek",
+        "Değirmen ve böğürtlen",
+        "Feodal Çağ'a geçerken 3 köylü altına",
+        "Feodal Çağ'da 2 Okçuluk Binası, durmadan okçu",
+        "Tüyler ve İki Uçlu Balta araştır"
+      ]
+    },
+    "fast_castle": {
+      "name": "Hızlı Kale Çağı (27 nüfus)",
+      "target_feudal_vils": 27,
+      "steps": [
+        "6 koyuna, 4 oduna, ev, yaban domuzunu çek",
+        "Değirmen ve böğürtlen",
+        "3 köylü altına, Feodal Çağ'a geç (27 nüfus)",
+        "Feodal Çağ'da Demirci ve Market; tarlalara geç",
+        "Hemen Kale Çağı'na geç, ardından ikinci Şehir Merkezi"
+      ]
+    },
+    "water": {
+      "name": "Su haritası açılışı",
+      "target_feudal_vils": 22,
+      "steps": [
+        "İlk odunla Rıhtım, 3-4 Balıkçı Gemisi",
+        "Balık ve odunu dengede tut",
+        "Feodal Çağ'da 2 Rıhtımdan Savaş Kadırgası ya da Alev Gemisi",
+        "Denizi kazan; Kale Çağı'nda Kalyon"
+      ]
+    }
+  },
+  "archetype_build": {
+    "Cavalry": "scouts",
+    "Cavalry Archer": "scouts",
+    "Foot Archer": "archers",
+    "Archer": "archers",
+    "Infantry": "scouts",
+    "Siege": "fast_castle",
+    "Elephant": "fast_castle",
+    "Monk": "fast_castle",
+    "Gunpowder": "fast_castle",
+    "Defensive": "fast_castle",
+    "Naval": "water"
+  },
+  "age_requirements": {
+    "_info": "Bir sonraki çağa geçmek için gereken bina sayısı ve hangi binaların sayıldığı (bina kimliği).",
+    "101": {
+      "need": 2,
+      "buildings": [
+        12,
+        68,
+        562,
+        584,
+        45
+      ]
+    },
+    "102": {
+      "need": 2,
+      "buildings": [
+        87,
+        101,
+        103,
+        84
+      ]
+    },
+    "103": {
+      "need": 2,
+      "buildings": [
+        104,
+        82,
+        209,
+        49
+      ]
+    }
+  },
+  "eco_techs": {
+    "2": [
+      202,
+      14,
+      213
+    ],
+    "3": [
+      203,
+      13,
+      249,
+      55
+    ]
+  }
+}

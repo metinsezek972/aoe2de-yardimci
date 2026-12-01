@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Kişisel ayarlar (oyuncu adın, panel konumu)
+config.json
+
+# Oyunun kendi metinlerinden üretilir; her kullanıcının kendi oyun dosyalarından ilk çalıştırmada oluşur
+data/kb.json
+
+# Kalibrasyon ve hata görüntüleri (kendi maç ekranların)
+data/calib/
+
+# Maç kayıtları
+*.aoe2record
