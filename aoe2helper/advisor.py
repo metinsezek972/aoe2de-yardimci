@@ -740,12 +740,38 @@ class Advisor:
                 or self.TARGET_SPLIT.get((self.age, "any"))
                 or self.TARGET_SPLIT[(2, "scouts")])
 
+    FARM_WOOD = 60   # bir tarlanın odun maliyeti
+
+    def tarla_plani(self, k):
+        """k tarla kurmak için odun stoğuna göre ne yapılmalı.
+
+        Odun yetiyorsa tarla kur; kısmen yetiyorsa yettiği kadar kur, gerisi için
+        önce odun topla; hiç yetmiyorsa önce odun biriktir, sonra tarla kur."""
+        farm = self.name_of("buildings", FARM_ID).lower()
+        wood = self.hud.stock.get("wood", 0) if self.hud_fresh() else None
+        need = self.FARM_WOOD * k
+        if wood is None or wood >= need:
+            return f"{k} {farm} kur (tarla başı {self.FARM_WOOD} odun)"
+        can = wood // self.FARM_WOOD
+        if can >= 1:
+            return (f"odunun {can} tarlaya yetiyor ({wood} odun): şimdi {can} {farm} kur, "
+                    f"{need - can * self.FARM_WOOD} odun daha birikince kalan {k - can} tarlayı kur")
+        return f"önce odun biriktir: {k} tarla için {need} odun gerekiyor, sende {wood} var"
+
     def _move_advice(self, over, under, k):
         """'Odunda çok köylü var, 3 tanesiyle tarla kur' gibi somut öneri."""
-        farm = self.name_of("buildings", FARM_ID).lower()
         if under == "food":
             if self.age >= 2 or self.time_ms > 11 * 60000:
-                do = f"{k} tanesiyle {farm} kur (her biri 60 odun)"
+                wood = self.hud.stock.get("wood", 0)
+                if wood < self.FARM_WOOD * k:
+                    # Tarla için odun yok: köylüleri odundan çekmek yerine önce odun biriksin
+                    head = f"{RES_LOC[over].capitalize()} çok köylü var ({self.hud.workers.get(over, 0)})"
+                    if over == "wood":
+                        return (f"{head}, ama odun stoğun az. Şimdilik odunda kalsınlar; "
+                                f"{self.tarla_plani(k)}. Tarlalar hazır oldukça köylüleri kaydır.")
+                    return (f"{head}. {k} tanesini yiyeceğe kaydırmak için tarla gerekiyor; "
+                            f"{self.tarla_plani(k)}.")
+                do = f"{k} tanesiyle {self.name_of('buildings', FARM_ID).lower()} kur (her biri 60 odun)"
             else:
                 do = f"{k} tanesini koyuna, yaban domuzuna ya da böğürtlene gönder"
         elif under == "wood":
@@ -777,20 +803,22 @@ class Advisor:
             move = int(min(diff[over], -diff[under]))
             if move >= max(2, total // 10):
                 self._set("split", self._move_advice(over, under, move), "warn")
+                split_farm = under == "food" and (self.age >= 2 or self.time_ms > 11 * 60000)
             else:
                 self._clear("split")
+                split_farm = False
         else:
             self._clear("split")
+            split_farm = False
 
         # Tarla sayısı: Feodal Çağ'dan sonra yiyecek köylüleri tarlaya geçer
         food_w = h.workers.get("food", 0)
         farms = self.buildings[FARM_ID]
-        if self.age >= 2 and self.time_ms > 12 * 60000 and food_w - farms >= 4:
+        # Aynı tarla önerisi köylü dağılımı uyarısında zaten varsa tekrarlama
+        if self.age >= 2 and self.time_ms > 12 * 60000 and food_w - farms >= 4 and not split_farm:
             need = food_w - farms
-            extra = "" if h.stock.get("wood", 0) >= 60 * min(need, 4) else " Önce odun biriktir."
-            self._set("farms", f"{need} {self.name_of('buildings', FARM_ID).lower()} daha kur: "
-                               f"yiyecek köylün {food_w}, tarlan {farms}. Koyun ve böğürtlen bitince "
-                               f"köylülerin boşta kalmasın.{extra}", "warn")
+            self._set("farms", f"Yiyecek köylün {food_w}, tarlan {farms}: {self.tarla_plani(need)}. "
+                               f"Koyun ve böğürtlen bitince köylülerin boşta kalmasın.", "warn")
         else:
             self._clear("farms")
 
@@ -802,9 +830,14 @@ class Advisor:
             self._clear("low_wood")
         food = h.stock.get("food")
         if food is not None and food < 50 and self.age >= 2:
-            self._set("low_food", f"Yiyecek tükeniyor ({food}): "
-                                  f"{self.name_of('buildings', FARM_ID).lower()} kur ya da "
-                                  f"{bulunma(self.name_of('buildings', 68))} tarla yenile.", "warn")
+            if h.stock.get("wood", 0) < self.FARM_WOOD:
+                self._set("low_food", f"Yiyecek tükeniyor ({food}) ve tarla için odunun yok "
+                                      f"({h.stock.get('wood', 0)}): önce odun biriktir, sonra "
+                                      f"{self.name_of('buildings', FARM_ID).lower()} kur.", "warn")
+            else:
+                self._set("low_food", f"Yiyecek tükeniyor ({food}): "
+                                      f"{self.name_of('buildings', FARM_ID).lower()} kur ya da "
+                                      f"{bulunma(self.name_of('buildings', 68))} tarla yenile.", "warn")
         else:
             self._clear("low_food")
 
